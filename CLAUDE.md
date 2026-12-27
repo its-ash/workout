@@ -1,22 +1,22 @@
-# Workout (package: workout / com.itsash.workout)
+# Routine (package: workout / com.itsash.workout)
 
-Android version of the Nuxt PWA. Repo: its-ash/workout.itsash.in, branch
+Android version of the Nuxt PWA. Repo: its-ash/routine, branch
 `main` (default; this app, landing page `index.html` on Pages at
-workout.itsash.in). The PWA is kept, unchanged, on branch `master`. The repo
+routine.itsash.in). The PWA is kept, unchanged, on branch `master`. The repo
 name differs from the store id `workout`: `store.json` has the repo, and
-Settings passes `UiUpdateSection(storeId: 'workout', repo: 'workout.itsash.in')`.
+Settings passes `UiUpdateSection(storeId: 'workout', repo: 'routine.itsash.in')`.
 Evidence-based body recomposition gym planner, offline. Obsidian Dark
 (`#0D0F0E`) + Electric Volt (`#CCF82A`) UI with flush bottom navigation
 (`VoltBottomNav`: **Home**, **Cardio**, **Plan**) and root `PopScope` exit
-confirmation dialog (`Exit Workout?`). Home keeps a simple low-data layout:
+confirmation dialog (`Exit Routine?`). Home keeps a simple low-data layout:
 compact week pills, horizontal peekable Volt workout plan carousel (`Start
-Workout ->`), and clean dark exercise rows ending with an auto-appended cardio
+Routine ->`), and clean dark exercise rows ending with an auto-appended cardio
 finisher (`isCardio`). While a session runs, bottom navigation switches to the
 session clock and Stop bar (`UiBottomBar`), and `ActiveWorkoutView` shows
 session progress, interactive set check-off pills with an auto-starting
 `RestTimer` countdown, cardio finisher timer launch, and a tappable queue.
 Export opens `SessionCompleteSheet`: renders `SessionSummaryCard` (360 dp wide,
-PNG at 3x = 1080 px) from a `RepaintBoundary`, saves to `Pictures/Workout`,
+PNG at 3x = 1080 px) from a `RepaintBoundary`, saves to `Pictures/Routine`,
 opens Calendar insert, and supports Share.
 
 ## Code layout
@@ -74,4 +74,4 @@ local checkout path). Re-run after editing `sessions.dart` or `stretches.dart`;
 
 Ash Store kit: `store.json`, `store.mk` (copied from `ash-store/store-kit/`
 with `make store-sync` at the root). `make deploy` bumps, builds, commits,
-tags, pushes and publishes `workout.apk`. Never hand-craft releases.
+tags, pushes and publishes `routine.apk`. Never hand-craft releases.

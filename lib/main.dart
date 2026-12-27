@@ -82,7 +82,7 @@ class _WorkoutAppState extends State<WorkoutApp> {
   @override
   Widget build(BuildContext context) {
     return UiApp(
-      title: 'Workout',
+      title: 'Routine',
       controller: _themeController,
       builder: (context, child) => WorkoutProfileScope(profile: _profile, child: child ?? const SizedBox.shrink()),
       home: HomeScreen(state: widget.state),

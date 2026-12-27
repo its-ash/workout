@@ -1,4 +1,4 @@
-STORE_ID := workout
+STORE_ID := routine
 
 # Checkout of the web app (its-ash/workout.itsash.in), for `make import`.
 WEB ?= ../../workout.itsash.in
@@ -23,4 +23,10 @@ clean:
 	rm -rf dist
 
 # deploy, release, bump, store-check, store-meta, version
+EXTRA_ASSETS := dist/workout.apk
+RELEASE_DEPS := legacy-asset
+
+legacy-asset:
+	@mkdir -p dist && cp "$(APK)" dist/workout.apk
+
 include store.mk
