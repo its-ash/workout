@@ -1,14 +1,14 @@
-# Routine
+# Workout
 
 Evidence-based 4-week progressive gym planner with animated demos, set rest countdowns, and auto cardio finishers. Works offline.
 
-**[Website](https://routine.itsash.in)** · **[Download APK](https://github.com/its-ash/routine/releases/latest/download/routine.apk)** · Get it in **[Ash Store](https://store.itsash.in)**
+**[Website](https://workout.itsash.in)** · **[Download APK](https://github.com/its-ash/workout/releases/latest/download/workout.apk)** · Get it in **[Ash Store](https://store.itsash.in)**
 
-The Android version of the Routine web app. The original Nuxt PWA is kept on the [`master` branch](https://github.com/its-ash/routine/tree/master).
+The Android version of the Workout web app. The original Nuxt PWA is kept on the [`master` branch](https://github.com/its-ash/workout/tree/master).
 
 ## Features
 
-- **Google Health**. In Routine Settings, select **Connect and auto-sync** and grant exercise write access. In Google Health, open **Connections → Partner apps** and allow exercise imports from Health Connect. Routine queues new completed sessions and standalone cardio when the timer finishes. Set counts appear in session notes. Disconnect stops future writes. Manage existing records in Health Connect.
+- **Google Health**. In Workout Settings, select **Connect and auto-sync** and grant exercise write access. In Google Health, open **Connections → Partner apps** and allow exercise imports from Health Connect. Workout queues new completed sessions and standalone cardio when the timer finishes. Set counts appear in session notes. Disconnect stops future writes. Manage existing records in Health Connect.
 
 - **4-Week Progressive Rotation + Week 5 Deload** (4-Day Upper/Lower default): Controlled Full-ROM Foundation (Week 1), Heavy Mechanical Tension (Week 2), Antagonist Supersets (Week 3), Peak Intensification with final-set finishers (Week 4), and Recovery Deload (Week 5).
 - **4 Evidence-Based Splits**: Switch anytime between 4-Day Upper/Lower, 3-Day Full-Body, 5-Day Hybrid ULPPL, and 6-Day Push/Pull/Legs.
@@ -16,13 +16,13 @@ The Android version of the Routine web app. The original Nuxt PWA is kept on the
 - **99 Bundled Exercise & Stretch Demos**: Animated offline GIF demos with target muscles, equipment, coaching cues, and step-by-step instructions in English and Hindi.
 - **Interactive Set Logging & Auto Rest Timer**: Tap sets during an active session to auto-start the prescribed rest countdown (`-15s` / `+15s`, audio beep).
 - **Blueprint & Guardrails**: 7-day master schedule, weekly cycle map, execution rules, and body recomposition guardrails (caloric deficit, protein, steps, sleep).
-- **Calendar & Share Export**: Stop & export saves a 1080 px Obsidian + Electric Volt summary PNG to `Pictures/Routine`, opens Calendar insert, and shares anywhere.
+- **Calendar & Share Export**: Stop & export saves a 1080 px Obsidian + Electric Volt summary PNG to `Pictures/Workout`, opens Calendar insert, and shares anywhere.
 - **Privacy-First**: No account, no ads, no tracking. Internet is used only to check for app updates.
 
 ## Install
 
-- **Ash Store**: install [Ash Store](https://store.itsash.in) once, then install and update Routine from it.
-- **APK**: download the [latest APK](https://github.com/its-ash/routine/releases/latest/download/routine.apk) on your phone and open it. Allow your browser to install unknown apps if Android asks.
+- **Ash Store**: install [Ash Store](https://store.itsash.in) once, then install and update Workout from it.
+- **APK**: download the [latest APK](https://github.com/its-ash/workout/releases/latest/download/workout.apk) on your phone and open it. Allow your browser to install unknown apps if Android asks.
 
 Requires Android 8.0 or newer.
 
@@ -40,7 +40,7 @@ make deploy   # bump version, build, tag, push, GitHub release (see store.mk)
 
 ## Release
 
-`make deploy` follows the Ash Store kit (`store.mk`, `store.json`): it bumps the version in `pubspec.yaml`, builds, commits, tags `vX.Y.Z`, pushes, and publishes a GitHub release with `routine.apk`. Ash Store and the landing page pick up the new version automatically.
+`make deploy` follows the Ash Store kit (`store.mk`, `store.json`): it bumps the version in `pubspec.yaml`, builds, commits, tags `vX.Y.Z`, pushes, and publishes a GitHub release with `workout.apk`. Ash Store and the landing page pick up the new version automatically.
 
 ## Project layout
 

@@ -191,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           final headerTitle = switch (tabIndex) {
             1 => 'Cardio',
             2 => 'Plan',
-            _ => 'Routine',
+            _ => 'Workout',
           };
           final headerSubtitle = switch (tabIndex) {
             1 => profile.isFemale ? 'Low-impact conditioning & mobility' : 'Fat-loss conditioning & mobility',
