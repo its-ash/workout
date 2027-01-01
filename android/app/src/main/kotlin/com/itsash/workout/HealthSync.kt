@@ -17,6 +17,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
 
@@ -84,6 +86,19 @@ class HealthSync(private val activity: FragmentActivity) {
                         !enabled -> result.success("Disconnected")
                         permission !in HealthConnectClient.getOrCreate(activity).permissionController.getGrantedPermissions() ->
                             result.success("Permission required")
+                        call.method == "sessionStatus" -> {
+                            val start = requireNotNull(call.argument<Number>("start")).toLong()
+                            val state = withContext(Dispatchers.IO) {
+                                manager.getWorkInfosForUniqueWork("exercise-$start").get().firstOrNull()?.state
+                            }
+                            result.success(when (state) {
+                                WorkInfo.State.SUCCEEDED -> "Exercise saved"
+                                WorkInfo.State.FAILED -> "Sync failed"
+                                WorkInfo.State.CANCELLED -> "Sync cancelled"
+                                null -> "No exercise queued"
+                                else -> "Sync pending"
+                            })
+                        }
                         else -> result.success("Connected · " + prefs.getString("state", "Ready"))
                     }
                 } catch (e: Exception) {

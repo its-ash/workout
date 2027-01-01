@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:theme/theme.dart';
 
 import '../core/sessions.dart';
+import '../core/exercise_insight.dart';
 import '../data/demos.dart';
 import '../widgets/demo_gif.dart';
 
 /// Demo GIF, structured prescription, coaching cue, target muscles, and
-/// step-by-step instructions (English or Hindi) for one exercise.
+/// training insights (English or Hindi) for one exercise.
 class ExerciseSheet extends StatefulWidget {
   const ExerciseSheet({super.key, required this.exercise, required this.demo, required this.attribution});
 
@@ -14,18 +15,31 @@ class ExerciseSheet extends StatefulWidget {
   final Demo demo;
   final String attribution;
 
-  static Future<void> show(
+  static Future<bool?> show(
     BuildContext context, {
     required WorkoutExercise exercise,
     required Demo demo,
     required String attribution,
-  }) => UiSheet.show<void>(
+    required bool canSwap,
+  }) => UiSheet.show<bool>(
     context,
     title: exercise.name,
-    subtitle: exercise.summaryPlan,
+    subtitle: canSwap ? exercise.summaryPlan : '${exercise.summaryPlan} · Undo logged sets to swap',
     child: ExerciseSheet(exercise: exercise, demo: demo, attribution: attribution),
     actions: [
-      Builder(builder: (context) => UiButton('Done', expand: true, onPressed: () => Navigator.of(context).pop())),
+      if (canSwap)
+        Builder(
+          builder: (context) => UiButton(
+            'Swap exercise',
+            icon: Icons.swap_horiz_rounded,
+            expand: true,
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ),
+      Builder(
+        builder: (context) =>
+            UiButton('Done', variant: UiButtonVariant.outline, onPressed: () => Navigator.of(context).pop()),
+      ),
     ],
   );
 
@@ -42,7 +56,7 @@ class _ExerciseSheetState extends State<ExerciseSheet> {
     final ex = widget.exercise;
     final c = context.colors;
     final t = context.text;
-    final steps = demo.steps[_lang] ?? demo.steps['en'] ?? const <String>[];
+    final hindi = _lang == 'hi';
     final muscles = {demo.target, ...demo.secondary};
 
     return UiColumn(
@@ -90,43 +104,32 @@ class _ExerciseSheetState extends State<ExerciseSheet> {
             for (final m in muscles) UiTag(m, status: m == demo.target ? UiStatus.accent : null),
           ],
         ),
-        if (steps.isNotEmpty) ...[
-          UiRow(
+        UiSurface(
+          padding: const EdgeInsets.all(UiSpace.md),
+          radius: UiRadius.md,
+          child: UiColumn(
+            gap: UiSpace.md,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: Text('How to perform', style: t.titleMedium)),
-              if ((demo.steps['hi'] ?? const []).isNotEmpty)
-                UiSegmentedControl<String>(
-                  const [UiSegment('en', label: 'English'), UiSegment('hi', label: 'हिन्दी')],
-                  value: _lang,
-                  size: UiSize.sm,
-                  onChanged: (v) => setState(() => _lang = v),
-                ),
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: UiSpace.sm,
+                runSpacing: UiSpace.sm,
+                children: [
+                  Text(hindi ? 'क्या आप जानते हैं?' : 'Did you know?', style: t.titleMedium),
+                  UiSegmentedControl<String>(
+                    const [UiSegment('en', label: 'English'), UiSegment('hi', label: 'हिन्दी')],
+                    value: _lang,
+                    size: UiSize.sm,
+                    onChanged: (v) => setState(() => _lang = v),
+                  ),
+                ],
+              ),
+              Text(exerciseInsight(ex.name, hindi: hindi), style: t.bodyLarge),
             ],
           ),
-          UiColumn(
-            gap: UiSpace.sm,
-            children: [
-              for (var i = 0; i < steps.length; i++)
-                UiRow(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  gap: UiSpace.md,
-                  children: [
-                    SizedBox(
-                      width: 22,
-                      child: Text(
-                        '${i + 1}.',
-                        style: t.labelLarge?.copyWith(
-                          color: c.accent,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                    Expanded(child: Text(steps[i], style: t.bodyMedium)),
-                  ],
-                ),
-            ],
-          ),
-        ],
+        ),
         if (widget.attribution.isNotEmpty) Text('Demo ${widget.attribution}', style: t.bodySmall),
       ],
     );

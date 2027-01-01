@@ -2679,7 +2679,9 @@ WorkoutExercise _cardioFinisherFor(WorkoutSession s) {
   };
 }
 
-WorkoutSession _withCardio(WorkoutSession s) => WorkoutSession(
+WorkoutSession _withCardio(WorkoutSession s) => withExercises(s, [...s.exercises, _cardioFinisherFor(s)]);
+
+WorkoutSession withExercises(WorkoutSession s, List<WorkoutExercise> exercises) => WorkoutSession(
   id: s.id,
   profile: s.profile,
   split: s.split,
@@ -2692,7 +2694,7 @@ WorkoutSession _withCardio(WorkoutSession s) => WorkoutSession(
   subtitle: s.subtitle,
   week: s.week,
   patternTag: s.patternTag,
-  exercises: List.unmodifiable([...s.exercises, _cardioFinisherFor(s)]),
+  exercises: List.unmodifiable(exercises),
 );
 
 final List<WorkoutSession> workoutSessions = List.unmodifiable([

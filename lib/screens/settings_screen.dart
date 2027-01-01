@@ -89,9 +89,7 @@ class SettingsScreen extends StatelessWidget {
                   const UiListTile(
                     'Optional sharing',
                     subtitle:
-                        'Authorized apps can read shared Health Connect records. Workout uses the internet only to check for app '
-                        'updates. "Export to Calendar" hands the session to your calendar app and saves the summary image to '
-                        'Pictures/Workout.',
+                        'Authorized apps can read shared Health Connect records. Google Calendar export uploads your image to Drive and creates an event with your permission. The text draft opens your calendar app instead.',
                     icon: Icons.lock_rounded,
                     iconStatus: UiStatus.success,
                     maxSubtitleLines: 6,

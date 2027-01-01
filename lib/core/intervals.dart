@@ -20,7 +20,6 @@ class IntervalPlan {
     this.mets = const {},
     this.primaryMetricLabel = 'SPEED',
     this.secondaryMetricLabel = 'INCLINE',
-    this.dayHint,
   });
 
   /// Also the storage key of the timer anchor.
@@ -34,7 +33,6 @@ class IntervalPlan {
   final Map<String, double> mets;
   final String primaryMetricLabel;
   final String secondaryMetricLabel;
-  final String? dayHint;
 
   int get totalSeconds => segments.fold(0, (a, s) => a + s.seconds);
   int get totalMinutes => (totalSeconds / 60).round();
@@ -92,8 +90,7 @@ const inclineWalk12330Plan = IntervalPlan(
   id: 'incline_12330',
   title: '12-3-30 Incline Walk',
   subtitle: 'Upright posture without holding handrails · ~41% fat oxidation',
-  badge: 'Wed · MICT',
-  dayHint: 'Wednesday',
+  badge: 'MICT',
   mets: {'2.5 mph': 3.3, '3.0 mph': 8.6},
   segments: [
     IntervalSegment('Warm-Up Walk', '2.5 mph', '4%', 120),
@@ -109,8 +106,7 @@ const hiitCardioPlan = IntervalPlan(
   id: 'hiit_erg',
   title: 'Low-Impact HIIT Intervals',
   subtitle: '8 rounds × 30s hard / 60s easy on bike or rower · VO2max boost',
-  badge: 'Sat · HIIT',
-  dayHint: 'Saturday',
+  badge: 'HIIT',
   primaryMetricLabel: 'EFFORT',
   secondaryMetricLabel: 'TARGET',
   mets: {'Easy Spin': 4.5, 'Hard Effort': 10.5},
@@ -180,7 +176,6 @@ const inclineRunHiitPlan = IntervalPlan(
   title: 'Incline Run HIIT',
   subtitle: '8 rounds × 45s incline run / 60s brisk walk · high fat-loss output',
   badge: '20 min · Run HIIT',
-  dayHint: 'Tuesday',
   mets: {'3.0 mph': 3.3, '3.2 mph': 3.8, '3.5 mph': 4.3, '6.5 mph': 12.2},
   segments: [
     IntervalSegment('Warm-Up Walk', '3.5 mph', '2%', 180),

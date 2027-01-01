@@ -99,7 +99,7 @@ void main() {
 
     await tester.drag(find.byType(ListView).first, const Offset(-180, 0));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Lower A'));
+    await tester.tap(find.text('Lower A').last);
     await tester.pump(const Duration(milliseconds: 300));
     expect(state.store.session.id, 'ul-w1-lower-a');
     expect(find.text('High-Bar Barbell Back Squat'), findsOneWidget);
@@ -155,13 +155,16 @@ void main() {
     expect(state.store.isActive, isFalse);
     expect(find.text('Workout complete'), findsOneWidget);
 
-    for (var i = 0; i < 20 && !platform.calls.contains('calendar'); i++) {
+    for (var i = 0; i < 20 && platform.savedPng == null; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(platform.calls.where((c) => c.startsWith('save:workout_')), hasLength(1));
     expect(platform.savedPng, isNotNull);
     expect(platform.savedPng!.sublist(0, 4), [0x89, 0x50, 0x4E, 0x47]);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Calendar draft · text only'));
+    await tester.pump();
     expect(platform.calendarTitle, contains('W1 Upper A'));
     expect(platform.calendarDetails, contains('30° Incline Barbell Bench Press'));
 
@@ -241,7 +244,7 @@ void main() {
 
     await tester.drag(find.byType(ListView).first, const Offset(-180, 0));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('Lower A'));
+    await tester.tap(find.text('Lower A').last);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Glute Thrust & Axial Load'), findsWidgets);
     expect(find.text('Barbell Hip Thrust'), findsOneWidget);

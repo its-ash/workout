@@ -12,7 +12,8 @@ Future<String?> _call(String method, [Map<String, Object>? args]) async {
   }
 }
 
-Future<String?> workoutSyncStatus() => _call('status');
+Future<String?> workoutSyncStatus([DateTime? start]) =>
+    start == null ? _call('status') : _call('sessionStatus', {'start': start.millisecondsSinceEpoch});
 
 Future<String?> saveExercise(String title, DateTime start, DateTime end, {String notes = '', String cardio = ''}) =>
     _call('save', {

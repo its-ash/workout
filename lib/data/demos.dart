@@ -63,6 +63,8 @@ class DemoLibrary {
       attribution: j['attribution'] as String? ?? '',
       demos: {
         for (final e in (j['demos'] as Map<String, dynamic>).entries)
+          if (exercises[e.value] != null) e.key.split('|').last: exercises[e.value]!,
+        for (final e in (j['demos'] as Map<String, dynamic>).entries)
           if (exercises[e.value] != null) e.key: exercises[e.value]!,
       },
     );

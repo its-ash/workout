@@ -44,7 +44,7 @@ class _BlueprintTabState extends State<BlueprintTab> {
     final weeks = cycleWeeksFor(profile);
     final rules = executionRulesFor(profile);
     final guardrails = recompGuardrailsFor(profile);
-    final todayWeekday = DateTime.now().weekday;
+    final lifts = {for (final session in store.currentWeekSessions) session.dayCode: session};
 
     final tabs = <(int, String)>[(0, 'Schedule'), if (split.hasWeeklyCycle) (1, 'Cycle'), (2, 'Rules')];
     final activeTab = tabs.any((e) => e.$1 == _section) ? _section : 0;
@@ -145,7 +145,8 @@ class _BlueprintTabState extends State<BlueprintTab> {
                   for (final day in schedule)
                     _ScheduleCard(
                       day: day,
-                      isToday: day.weekdayNumber == todayWeekday,
+                      isSelected: day.dayCode == store.session.dayCode,
+                      focus: lifts[day.dayCode]?.focus,
                       isCompleted:
                           day.dayCode != null &&
                           store.currentWeekSessions.any(
@@ -215,10 +216,11 @@ class _BlueprintTabState extends State<BlueprintTab> {
 }
 
 class _ScheduleCard extends StatelessWidget {
-  const _ScheduleCard({required this.day, required this.isToday, required this.isCompleted, this.onTap});
+  final FocusArea? focus;
+  const _ScheduleCard({this.focus, required this.day, required this.isSelected, required this.isCompleted, this.onTap});
 
   final WeeklyScheduleDay day;
-  final bool isToday;
+  final bool isSelected;
   final bool isCompleted;
   final VoidCallback? onTap;
 
@@ -236,25 +238,20 @@ class _ScheduleCard extends StatelessWidget {
       color: b.card,
       radius: BentoRadius.row,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      borderColor: isToday ? b.volt.fill : b.hairline,
+      borderColor: isSelected ? b.volt.fill : b.hairline,
       onTap: onTap,
       child: Row(
         children: [
-          SizedBox(
-            width: 38,
-            child: Text(
-              day.weekday.toUpperCase(),
-              style: t.labelMedium?.copyWith(color: isToday ? b.volt.fill : b.inkMuted, fontWeight: FontWeight.w800),
-            ),
-          ),
           Container(
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: isToday ? b.volt.fill : b.neutralCard,
+              color: isSelected ? b.volt.fill : b.neutralCard,
               borderRadius: BorderRadius.circular(11),
             ),
-            child: Icon(icon, size: 18, color: isToday ? b.volt.ink : b.volt.fill),
+            child: focus != null
+                ? WorkoutIcon(focus!, size: 18, color: isSelected ? b.volt.ink : b.ink)
+                : Icon(icon, size: 18, color: isSelected ? b.volt.ink : b.volt.fill),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -285,7 +282,7 @@ class _ScheduleCard extends StatelessWidget {
             Icon(Icons.chevron_right_rounded, color: b.inkSubtle, size: 20),
         ],
       ),
-    );
+    ).grayWhenDone(isCompleted);
   }
 }
 

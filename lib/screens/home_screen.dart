@@ -5,6 +5,7 @@ import 'package:theme/theme.dart';
 
 import '../app_state.dart';
 import '../core/blueprint.dart';
+import '../core/exercise_swaps.dart';
 import '../core/plan.dart';
 import '../core/sessions.dart';
 import '../state/interval_timer.dart';
@@ -175,14 +176,57 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  void _openDemo(WorkoutExercise exercise) {
+  Future<void> _openDemo(WorkoutExercise exercise) async {
     if (exercise.isCardio) {
       _openCardioForExercise(exercise);
       return;
     }
     final demo = _s.demos.find(_s.store.session.focus, exercise.name);
     if (demo == null) return;
-    ExerciseSheet.show(context, exercise: exercise, demo: demo, attribution: _s.demos.attribution);
+    final store = _s.store;
+    final session = store.session;
+    final index = session.exercises.indexOf(exercise);
+    if (index < 0) return;
+    final choices = store.choices(index);
+    final swap = await ExerciseSheet.show(
+      context,
+      exercise: exercise,
+      demo: demo,
+      attribution: _s.demos.attribution,
+      canSwap: choices.isNotEmpty,
+    );
+    if (!mounted || swap != true || session != store.session) return;
+    final original = store.original.exercises[index];
+    final picked = await UiSheet.show<String>(
+      context,
+      title: 'Swap exercise',
+      subtitle: 'Replace ${exercise.name} for this workout only. Keep ${exercise.sets} sets and the same rest time.',
+      child: UiListGroup(
+        children: [
+          for (final entry in choices.entries)
+            Builder(
+              builder: (context) {
+                final next = entry.key == original.name ? original : substitute(original, entry.key);
+                final equipment = _s.demos.find(session.focus, next.name)?.equipment;
+                return UiListTile(
+                  next.name,
+                  icon: entry.key == original.name ? Icons.undo_rounded : Icons.fitness_center_rounded,
+                  subtitle: [
+                    entry.value,
+                    if (next.name.contains('Smith')) 'Smith machine' else ?equipment,
+                    next.setRepLabel,
+                  ].join(' · '),
+                  maxSubtitleLines: 3,
+                  onTap: () => Navigator.of(context).pop(entry.key),
+                );
+              },
+            ),
+        ],
+      ),
+    );
+    if (!mounted || picked == null || session != store.session) return;
+    store.swap(index, picked);
+    UiToast.show(context, 'Swapped to $picked');
   }
 
   @override
@@ -437,8 +481,8 @@ class _VoltHomeBody extends StatelessWidget {
         ),
         LayoutBuilder(
           builder: (context, constraints) {
-            final minWidth = 32 + MediaQuery.textScalerOf(context).scale(32);
-            final columns = constraints.maxWidth >= weekDays.length * minWidth
+            final minWidth = 24 + MediaQuery.textScalerOf(context).scale(65);
+            final columns = store.split != SplitKind.targeted4 && constraints.maxWidth >= weekDays.length * minWidth
                 ? weekDays.length
                 : (weekDays.length / 2).ceil();
             return Wrap(
@@ -462,10 +506,10 @@ class _VoltHomeBody extends StatelessWidget {
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             if (store.isSessionCompleted(day.id)) const Icon(Icons.check_rounded, size: 16),
-                            Text(day.weekday.characters.take(3).join()),
+                            Text(day.dayLabel.split(' · ').last, textAlign: TextAlign.center),
                           ],
                         ),
-                      ),
+                      ).grayWhenDone(store.isSessionCompleted(day.id)),
                     ),
                   ),
               ],
@@ -495,7 +539,7 @@ class _VoltHomeBody extends StatelessWidget {
                     if (!selected) store.selectSession(day.id);
                     onStart();
                   },
-                ),
+                ).grayWhenDone(store.isSessionCompleted(day.id)),
               );
             },
           ),
@@ -620,7 +664,7 @@ class _WorkoutCarouselCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Workout Plan · ${session.weekday}',
+                      completed ? '✓ Completed' : 'Workout Plan',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: t.labelMedium?.copyWith(color: muted, fontWeight: FontWeight.w600),
@@ -650,11 +694,7 @@ class _WorkoutCarouselCard extends StatelessWidget {
                   color: selected ? Colors.white.withValues(alpha: 0.42) : b.neutralCard,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  completed ? Icons.check_rounded : Icons.fitness_center_rounded,
-                  size: 20,
-                  color: selected ? b.volt.ink : b.volt.fill,
-                ),
+                child: WorkoutIcon(session.focus, size: 20, color: selected ? b.volt.ink : b.volt.fill),
               ),
             ],
           ),

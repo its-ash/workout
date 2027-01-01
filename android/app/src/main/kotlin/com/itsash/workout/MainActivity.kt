@@ -40,10 +40,12 @@ import io.flutter.plugin.common.MethodChannel
  * - `cancelNotification(id)`.
  */
 class MainActivity : FlutterFragmentActivity() {
+    private lateinit var calendarAuth: CalendarAuth
     private lateinit var health: HealthSync
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         health = HealthSync(this)
+        calendarAuth = CalendarAuth(this)
         super.onCreate(savedInstanceState)
     }
 
@@ -52,6 +54,7 @@ class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         health.attach(flutterEngine)
+        calendarAuth.attach(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "beep" -> {

@@ -136,7 +136,7 @@ class ActiveWorkoutView extends StatelessWidget {
                   }
                 : null,
             onOpenDemo: () => onOpenDemo(exercises[store.current]),
-          ),
+          ).grayWhenDone(store.setsDoneFor(store.current) >= exercises[store.current].sets),
 
         if (store.current == 0 && store.totalCompletedSets == 0) const _WarmUpCard(),
 
@@ -168,7 +168,7 @@ class ActiveWorkoutView extends StatelessWidget {
                     exercise: exercises[i],
                     setsDone: store.setsDoneFor(i),
                     thumb: exercises[i].isCardio ? null : demos.find(session.focus, exercises[i].name)?.gif,
-                    isDone: i < store.current || (!exercises[i].isCardio && store.setsDoneFor(i) >= exercises[i].sets),
+                    isDone: store.setsDoneFor(i) >= exercises[i].sets,
                     isCurrent: !store.allDone && i == store.current,
                     onSelect: () => store.goTo(i),
                     onOpenDemo: () => onOpenDemo(exercises[i]),
@@ -771,6 +771,6 @@ class _QueueRow extends StatelessWidget {
         ],
       ),
     );
-    return isDone && !isCurrent ? Opacity(opacity: 0.5, child: row) : row;
+    return row.grayWhenDone(isDone);
   }
 }

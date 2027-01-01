@@ -1,17 +1,16 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../platform/calendar_upload.dart';
+import '../platform/health.dart';
 import 'package:flutter/rendering.dart';
 import 'package:theme/theme.dart';
 
 import '../platform/platform_channel.dart';
 import '../widgets/session_summary_card.dart';
 
-/// Shown after "Stop & export": the summary card. On open it renders the card
-/// to a PNG, saves it to `Pictures/Workout`, then opens the calendar event.
-/// Share sends the same image anywhere.
 class SessionCompleteSheet extends StatefulWidget {
   const SessionCompleteSheet({super.key, required this.summary, required this.platform, this.exportOnOpen = true});
 
@@ -37,10 +36,30 @@ class _SessionCompleteSheetState extends State<SessionCompleteSheet> {
   Uint8List? _png;
   String? _savedTo;
   bool _busy = false;
+  bool _attached = false;
+  String? _message;
+  String? _health;
+  Timer? _timer;
+
+  Future<void> _refresh() async {
+    final value = await workoutSyncStatus(widget.summary.begin);
+    if (!mounted) return;
+    setState(() => _health = value);
+    if (value == 'Sync pending') {
+      _timer = Timer(const Duration(seconds: 3), _refresh);
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
+    _refresh();
     if (widget.exportOnOpen) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _export());
     }
@@ -62,28 +81,39 @@ class _SessionCompleteSheetState extends State<SessionCompleteSheet> {
     }
   }
 
-  /// Save the image, then hand the session to the calendar app.
-  Future<void> _export() async {
+  Future<void> _export({bool upload = false}) async {
     if (!mounted || _busy) return;
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
     final s = widget.summary;
-    String? saved;
     try {
       final png = await _render();
-      if (png != null) saved = await widget.platform.saveImage(png, s.fileName);
-    } finally {
-      if (mounted) {
-        setState(() {
-          _savedTo = saved;
-          _busy = false;
-        });
+      if (png == null) throw StateError('Image unavailable');
+      _savedTo ??= await widget.platform.saveImage(png, s.fileName);
+      if (mounted && upload) {
+        await CalendarUpload().send(s, png);
+        _attached = true;
+      } else if (_savedTo == null) {
+        _message = 'Could not save to Pictures. You can still share the image.';
       }
+    } on PlatformException catch (e) {
+      _message = e.code == 'cancelled'
+          ? 'Google sign-in cancelled.'
+          : 'Google authorization failed. Check account access or use the text draft.';
+    } catch (_) {
+      _message = upload ? 'Attachment unconfirmed. Check Drive and Calendar before retrying.' : 'Could not save image.';
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    if (!mounted) return;
-    final details = [s.calendarDetails, if (saved != null) '\nSummary image: $saved'].join('\n');
+  }
+
+  Future<void> _draft() async {
+    final s = widget.summary;
     await widget.platform.addToCalendar(
       title: s.calendarTitle,
-      details: details,
+      details: s.calendarDetails,
       location: 'Gym',
       begin: s.begin,
       end: s.end,
@@ -102,18 +132,20 @@ class _SessionCompleteSheetState extends State<SessionCompleteSheet> {
       gap: UiSpace.lg,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (_health != null) Text('Health Connect · $_health'),
+        if (_savedTo != null) Text('Image saved to $_savedTo'),
+        if (_message != null) UiAlert(_message!, status: UiStatus.info),
         if (_busy)
-          const UiAlert('Saving the summary image…', status: UiStatus.info, icon: Icons.image_outlined)
-        else if (_savedTo != null)
-          UiAlert(
-            'Saved to $_savedTo and added to the calendar event.',
-            title: 'Image saved',
-            status: UiStatus.success,
-          ),
-        UiButtonBar(expand: true, [
-          UiButton('Calendar', variant: UiButtonVariant.outline, icon: Icons.event_rounded, onPressed: _export),
-          UiButton('Share image', icon: Icons.share_rounded, onPressed: _share),
-        ]),
+          const LinearProgressIndicator()
+        else if (_attached)
+          const UiAlert('Image attached to your Google Calendar event.', status: UiStatus.success)
+        else ...[
+          const Text('Upload the PNG to Google Drive and attach it to a new event on your primary calendar.'),
+          UiButton('Add to Google Calendar', icon: Icons.event_rounded, onPressed: () => _export(upload: true)),
+          UiButton('Calendar draft · text only', variant: UiButtonVariant.outline, onPressed: _draft),
+        ],
+        if (!_busy)
+          UiButton('Share image', variant: UiButtonVariant.outline, icon: Icons.share_rounded, onPressed: _share),
         Center(
           child: FittedBox(
             fit: BoxFit.scaleDown,

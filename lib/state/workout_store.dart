@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/profile.dart';
+import '../core/exercise_swaps.dart';
 import '../core/sessions.dart';
 
 /// Selected variant profile, split, progressive cycle week, session day, set
@@ -59,7 +60,45 @@ class WorkoutStore extends ChangeNotifier {
   WorkoutProfile get profile => _profile;
   SplitKind get split => _split;
   int get week => _week;
-  WorkoutSession get session => sessionById(_sessionId, profile: _profile);
+  WorkoutSession get original => sessionById(_sessionId, profile: _profile);
+  String get _swapKey => 'swaps_${profile.name}_$_sessionId';
+  WorkoutSession? _resolved;
+  WorkoutSession get session => _resolved ??= _resolve();
+
+  WorkoutSession _resolve() {
+    final base = original;
+    final saved = _prefs.getStringList(_swapKey);
+    if (saved == null || saved.length != base.exercises.length) return base;
+    final list = base.exercises.toList();
+    for (final (i, name) in saved.indexed) {
+      if (name.isEmpty || !alternatives(list[i].name).containsKey(name) || list.any((e) => e.name == name)) continue;
+      list[i] = substitute(list[i], name);
+    }
+    return withExercises(base, list);
+  }
+
+  Map<String, String> choices(int i) {
+    final base = original.exercises[i];
+    if (base.isCardio || setsDoneFor(i) > 0) return {};
+    final used = session.exercises.map((e) => e.name).toSet();
+    return {
+      if (!used.contains(base.name)) base.name: 'Restore original',
+      for (final e in alternatives(base.name).entries)
+        if (!used.contains(e.key) && !original.exercises.any((x) => x.name == e.key)) e.key: e.value,
+    };
+  }
+
+  void swap(int i, String name) {
+    if (!choices(i).containsKey(name)) return;
+    final base = original;
+    final list = session.exercises.toList();
+    final slot = base.exercises[i];
+    list[i] = name == slot.name ? slot : substitute(slot, name);
+    _resolved = withExercises(base, list);
+    _prefs.setStringList(_swapKey, [for (final (j, e) in list.indexed) e.name == base.exercises[j].name ? '' : e.name]);
+    notifyListeners();
+  }
+
   List<WorkoutSession> get currentWeekSessions => sessionsFor(_split, week: _week, profile: _profile);
 
   bool get isActive => _startedAt != null;
@@ -227,6 +266,8 @@ class WorkoutStore extends ChangeNotifier {
       _completedIds.add(_sessionId);
       _prefs.setStringList(_kCompleted, _completedIds.toList());
     }
+    _prefs.remove(_swapKey);
+    _resolved = null;
     _startedAt = null;
     _ticker?.cancel();
     _ticker = null;
@@ -240,6 +281,7 @@ class WorkoutStore extends ChangeNotifier {
   }
 
   void _persistSelection() {
+    _resolved = null;
     _prefs.setString(_kProfile, _profile.name);
     _prefs.setString(_kSplit, _split.name);
     _prefs.setInt(_kWeek, _week);

@@ -2,6 +2,73 @@ import 'package:flutter/material.dart';
 import 'package:theme/theme.dart';
 
 import '../theme/bento_palette.dart';
+import '../core/sessions.dart';
+
+class WorkoutIcon extends StatelessWidget {
+  const WorkoutIcon(this.focus, {super.key, required this.color, this.size = 20});
+  final FocusArea focus;
+  final Color color;
+  final double size;
+  @override
+  Widget build(BuildContext context) {
+    if (focus == FocusArea.lower || focus == FocusArea.legs) {
+      return Center(
+        child: Text(
+          '🦵',
+          textScaler: TextScaler.noScaling,
+          style: TextStyle(fontSize: size, height: 1.1),
+          semanticsLabel: 'Legs',
+        ),
+      );
+    }
+    return Icon(
+      switch (focus) {
+        FocusArea.upper => Icons.fitness_center_rounded,
+        FocusArea.push => Icons.arrow_upward_rounded,
+        FocusArea.pull => Icons.arrow_downward_rounded,
+        _ => Icons.accessibility_new_rounded,
+      },
+      color: color,
+      size: size,
+    );
+  }
+}
+
+extension WorkoutCompletion on Widget {
+  Widget grayWhenDone(bool done) => !done
+      ? this
+      : Semantics(
+          label: 'Completed',
+          child: Opacity(
+            opacity: 0.68,
+            child: ColorFiltered(
+              colorFilter: const ColorFilter.matrix([
+                .213,
+                .715,
+                .072,
+                0,
+                0,
+                .213,
+                .715,
+                .072,
+                0,
+                0,
+                .213,
+                .715,
+                .072,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+              ]),
+              child: this,
+            ),
+          ),
+        );
+}
 
 /// Matte dark charcoal or Electric Volt rounded container with crisp hairline.
 class BentoCard extends StatelessWidget {

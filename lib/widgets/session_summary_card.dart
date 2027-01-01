@@ -32,11 +32,10 @@ class SessionSummary {
 }
 
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 String _time(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
-String summaryDate(DateTime t) => '${_days[t.weekday - 1]}, ${t.day} ${_months[t.month - 1]} ${t.year}';
+String summaryDate(DateTime t) => '${t.day} ${_months[t.month - 1]} ${t.year}';
 
 /// Duration as `1 h 05 min` or `42 min` (at least 1 min).
 String summaryDuration(int seconds) {
