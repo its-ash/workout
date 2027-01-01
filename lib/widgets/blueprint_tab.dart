@@ -250,7 +250,7 @@ class _ScheduleCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(11),
             ),
             child: focus != null
-                ? WorkoutIcon(focus!, size: 18, color: isSelected ? b.volt.ink : b.ink)
+                ? WorkoutIcon(focus!, size: 26, color: isSelected ? b.volt.ink : b.ink)
                 : Icon(icon, size: 18, color: isSelected ? b.volt.ink : b.volt.fill),
           ),
           const SizedBox(width: 12),

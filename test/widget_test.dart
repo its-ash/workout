@@ -99,7 +99,7 @@ void main() {
 
     await tester.drag(find.byType(ListView).first, const Offset(-180, 0));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Lower A').last);
+    await tester.tap(find.text('Lower A'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(state.store.session.id, 'ul-w1-lower-a');
     expect(find.text('High-Bar Barbell Back Squat'), findsOneWidget);
@@ -244,7 +244,7 @@ void main() {
 
     await tester.drag(find.byType(ListView).first, const Offset(-180, 0));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('Lower A').last);
+    await tester.tap(find.text('Lower A'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Glute Thrust & Axial Load'), findsWidgets);
     expect(find.text('Barbell Hip Thrust'), findsOneWidget);

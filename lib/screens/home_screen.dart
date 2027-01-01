@@ -479,44 +479,6 @@ class _VoltHomeBody extends StatelessWidget {
             Text('$completed of ${weekDays.length} workouts', style: t.labelLarge?.copyWith(color: b.inkMuted)),
           ],
         ),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final minWidth = 24 + MediaQuery.textScalerOf(context).scale(65);
-            final columns = store.split != SplitKind.targeted4 && constraints.maxWidth >= weekDays.length * minWidth
-                ? weekDays.length
-                : (weekDays.length / 2).ceil();
-            return Wrap(
-              runSpacing: 4,
-              children: [
-                for (final day in weekDays)
-                  SizedBox(
-                    width: constraints.maxWidth / columns,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          minimumSize: const Size(0, 48),
-                          backgroundColor: day.id == session.id ? b.volt.fill : b.card,
-                          foregroundColor: day.id == session.id ? b.volt.ink : b.ink,
-                        ),
-                        onPressed: () => store.selectSession(day.id),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            if (store.isSessionCompleted(day.id)) const Icon(Icons.check_rounded, size: 16),
-                            Text(day.dayLabel.split(' · ').last, textAlign: TextAlign.center),
-                          ],
-                        ),
-                      ).grayWhenDone(store.isSessionCompleted(day.id)),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-        // Iconic horizontal Volt + peeking dark Workout Plan carousel (Screen 2)
         SizedBox(
           height: 232 + 90 * (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(0, 2),
           child: ListView.separated(
@@ -688,13 +650,13 @@ class _WorkoutCarouselCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Container(
-                width: 40,
-                height: 40,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
                   color: selected ? Colors.white.withValues(alpha: 0.42) : b.neutralCard,
                   shape: BoxShape.circle,
                 ),
-                child: WorkoutIcon(session.focus, size: 20, color: selected ? b.volt.ink : b.volt.fill),
+                child: WorkoutIcon(session.focus, size: 34, color: selected ? b.volt.ink : b.ink),
               ),
             ],
           ),

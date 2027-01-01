@@ -10,28 +10,98 @@ class WorkoutIcon extends StatelessWidget {
   final Color color;
   final double size;
   @override
-  Widget build(BuildContext context) {
-    if (focus == FocusArea.lower || focus == FocusArea.legs) {
-      return Center(
-        child: Text(
-          '🦵',
-          textScaler: TextScaler.noScaling,
-          style: TextStyle(fontSize: size, height: 1.1),
-          semanticsLabel: 'Legs',
-        ),
-      );
+  Widget build(BuildContext context) => Center(
+    child: ExcludeSemantics(
+      child: CustomPaint(size: Size.square(size), painter: _LiftPainter(focus, color)),
+    ),
+  );
+}
+
+class _LiftPainter extends CustomPainter {
+  const _LiftPainter(this.focus, this.color);
+  final FocusArea focus;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 32);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    void line(List<Offset> points, [double width = 2.6]) {
+      stroke.strokeWidth = width;
+      canvas.drawPath(Path()..addPolygon(points, false), stroke);
     }
-    return Icon(
-      switch (focus) {
-        FocusArea.upper => Icons.fitness_center_rounded,
-        FocusArea.push => Icons.arrow_upward_rounded,
-        FocusArea.pull => Icons.arrow_downward_rounded,
-        _ => Icons.accessibility_new_rounded,
-      },
-      color: color,
-      size: size,
-    );
+
+    void head(double x, double y) => canvas.drawCircle(Offset(x, y), 2.9, Paint()..color = color);
+    void bar(double y) {
+      line([Offset(2, y), Offset(30, y)], 1.8);
+      for (final x in [5.0, 27.0]) {
+        line([Offset(x, y - 3), Offset(x, y + 3)], 3.2);
+      }
+    }
+
+    switch (focus) {
+      case FocusArea.push:
+        head(26, 12);
+        line(const [Offset(3, 24), Offset(3, 21), Offset(13, 18), Offset(21, 14)], 3.4);
+        line(const [Offset(21, 14), Offset(19, 19), Offset(22, 24), Offset(25, 24)]);
+        line(const [Offset(2, 28), Offset(30, 28)], 1.6);
+      case FocusArea.pull:
+        line(const [Offset(2, 4), Offset(30, 4)], 2);
+        head(16, 8.5);
+        line(const [Offset(6, 4), Offset(5, 12), Offset(12, 14), Offset(20, 14), Offset(27, 12), Offset(26, 4)]);
+        line(const [Offset(16, 15), Offset(16, 21)], 5);
+        line(const [Offset(14, 21), Offset(13, 26), Offset(18, 29)]);
+        line(const [Offset(18, 21), Offset(19, 25), Offset(15, 29)]);
+      case FocusArea.upper:
+        head(16, 7);
+        line(const [Offset(3, 9), Offset(4, 16), Offset(11, 13), Offset(21, 13), Offset(28, 16), Offset(29, 9)], 3);
+        line(const [
+          Offset(11, 14),
+          Offset(13, 21),
+          Offset(13, 27),
+          Offset(19, 27),
+          Offset(19, 21),
+          Offset(21, 14),
+        ], 2.8);
+        line(const [Offset(12, 18), Offset(20, 18)], 2);
+      case FocusArea.lower:
+        bar(10);
+        head(17, 4);
+        line(const [Offset(15, 11), Offset(10, 20)], 4);
+        line(const [Offset(10, 20), Offset(22, 18), Offset(19, 28), Offset(25, 28)], 3);
+        line(const [Offset(15, 12), Offset(20, 15), Offset(22, 10)], 2);
+      case FocusArea.legs:
+        final leg = Path()
+          ..moveTo(9, 3)
+          ..quadraticBezierTo(7, 10, 15, 16)
+          ..lineTo(10, 20)
+          ..quadraticBezierTo(7, 21, 6, 26)
+          ..lineTo(5, 29)
+          ..lineTo(13, 29)
+          ..lineTo(11, 26)
+          ..quadraticBezierTo(14, 23, 18, 22)
+          ..lineTo(24, 17)
+          ..quadraticBezierTo(26, 15, 23, 12)
+          ..lineTo(16, 3);
+        canvas.drawPath(leg, stroke..strokeWidth = 2.5);
+        line(const [Offset(14, 9), Offset(19, 14)], 2);
+      case FocusArea.fullBody:
+        bar(5);
+        head(16, 11);
+        line(const [Offset(9, 5), Offset(10, 14), Offset(16, 17), Offset(22, 14), Offset(23, 5)]);
+        line(const [Offset(16, 17), Offset(16, 22)], 4);
+        line(const [Offset(10, 29), Offset(14, 22), Offset(18, 22), Offset(22, 29)], 3);
+    }
+    canvas.restore();
   }
+
+  @override
+  bool shouldRepaint(_LiftPainter oldDelegate) => oldDelegate.focus != focus || oldDelegate.color != color;
 }
 
 extension WorkoutCompletion on Widget {
