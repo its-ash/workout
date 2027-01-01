@@ -192,8 +192,8 @@ List<WeeklyScheduleDay> _maleScheduleForSplit(SplitKind split) => switch (split)
       weekdayNumber: 2,
       weekday: 'Tue',
       kind: ScheduleKind.lift,
-      title: 'Lower A + Run HIIT',
-      subtitle: 'Heavy squat, RDL, lunges, planks & incline run HIIT',
+      title: 'Lower A',
+      subtitle: 'Heavy squat, RDL, lunges, planks & easy walk',
       duration: '55–65 min',
       dayCode: 'lower-a',
     ),
@@ -201,10 +201,10 @@ List<WeeklyScheduleDay> _maleScheduleForSplit(SplitKind split) => switch (split)
       weekdayNumber: 3,
       weekday: 'Wed',
       kind: ScheduleKind.cardio,
-      title: '12-3-30 Incline Walk (MICT)',
-      subtitle: '12% grade, 3.0 mph · ~308 kcal · steady fat loss',
-      duration: '30 min',
-      cardioPlanId: 'incline_12330',
+      title: 'Zone 2 Incline Walk',
+      subtitle: 'Adjust speed and grade to keep a conversational pace',
+      duration: '35 min',
+      cardioPlanId: 'zone2_walk',
     ),
     WeeklyScheduleDay(
       weekdayNumber: 4,
@@ -228,10 +228,10 @@ List<WeeklyScheduleDay> _maleScheduleForSplit(SplitKind split) => switch (split)
       weekdayNumber: 6,
       weekday: 'Sat',
       kind: ScheduleKind.cardio,
-      title: 'Incline Run HIIT',
-      subtitle: '8 × 45s incline run / 60s walk · high fat-loss output',
-      duration: '20 min',
-      cardioPlanId: 'incline_run_hiit',
+      title: 'Zone 2 Incline Walk',
+      subtitle: 'Adjust speed and grade to keep a conversational pace',
+      duration: '35 min',
+      cardioPlanId: 'zone2_walk',
     ),
     WeeklyScheduleDay(
       weekdayNumber: 7,
@@ -523,10 +523,10 @@ List<WeeklyScheduleDay> _femaleScheduleForSplit(SplitKind split) => switch (spli
       weekdayNumber: 3,
       weekday: 'Wed',
       kind: ScheduleKind.cardio,
-      title: '12-3-30 Incline Walk',
-      subtitle: '12% grade, 3.0 mph · ~41% fat oxidation · glute-friendly',
-      duration: '30 min',
-      cardioPlanId: 'incline_12330',
+      title: 'Zone 2 Incline Walk',
+      subtitle: 'Adjust speed and grade to keep a conversational pace',
+      duration: '35 min',
+      cardioPlanId: 'zone2_walk',
     ),
     WeeklyScheduleDay(
       weekdayNumber: 4,
@@ -550,10 +550,10 @@ List<WeeklyScheduleDay> _femaleScheduleForSplit(SplitKind split) => switch (spli
       weekdayNumber: 6,
       weekday: 'Sat',
       kind: ScheduleKind.cardio,
-      title: 'Low-Impact HIIT Intervals',
-      subtitle: '8 × 30s hard / 60s easy on bike or rower',
-      duration: '15 min',
-      cardioPlanId: 'hiit_erg',
+      title: 'Zone 2 Incline Walk',
+      subtitle: 'Adjust speed and grade to keep a conversational pace',
+      duration: '35 min',
+      cardioPlanId: 'zone2_walk',
     ),
     WeeklyScheduleDay(
       weekdayNumber: 7,
@@ -959,31 +959,31 @@ class RecompGuardrail {
 const recompGuardrails = <RecompGuardrail>[
   RecompGuardrail(
     label: 'Caloric Deficit',
-    value: '~500 kcal',
-    detail: '0.5–0.7% BW/wk · 12–24 wk recomposition block',
+    value: 'Small deficit',
+    detail: 'Track weekly trends. Ease the deficit if performance declines.',
   ),
   RecompGuardrail(
     label: 'Daily Protein',
     value: '1.6–2.3 g/kg',
-    detail: 'Protects hard pectoral muscle while leaning down',
+    detail: 'Include protein across meals to support muscle retention',
   ),
   RecompGuardrail(
     label: 'Healthy Fats',
     value: '≥25% kcal',
-    detail: 'Never crash dietary fat — low-fat cuts drop testosterone',
+    detail: 'Choose unsaturated fats such as nuts and olive oil',
   ),
   RecompGuardrail(
     label: 'Sleep & Alcohol',
     value: '7–9h · Limit',
-    detail: 'Controls cortisol & supports testosterone-to-estrogen ratio',
+    detail: 'Keep a regular sleep schedule to support recovery',
   ),
 ];
 
 const femaleRecompGuardrails = <RecompGuardrail>[
   RecompGuardrail(
     label: 'Caloric Deficit',
-    value: '10–15%',
-    detail: '0.4–0.6% BW/wk · steady cut protects hormones & cycle',
+    value: 'Small deficit',
+    detail: 'Track weekly trends. Ease the deficit if performance declines.',
   ),
   RecompGuardrail(
     label: 'Daily Protein',
@@ -1022,7 +1022,7 @@ const executionRules = <ExecutionRule>[
   ExecutionRule(
     'Chest Fat vs. Glandular Tissue',
     'Systemic fat loss reshapes fat; red flags need medical review',
-    'You cannot spot-reduce chest fat or dissolve fibrotic glandular tissue with exercises alone. Pair a 12–24 week ~500 kcal deficit, compound lifts, and weight-bearing cardio to lower body fat and improve testosterone-to-estrogen balance. Seek prompt medical evaluation for any hard, off-center, unilateral, or rapidly growing lump, skin dimpling, nipple retraction/discharge, or a persistent firm disc behind the nipple.',
+    'You cannot spot-reduce chest fat or dissolve fibrotic glandular tissue with exercises alone. Pair a 12–24 week Small deficit deficit, compound lifts, and weight-bearing cardio to lower body fat and improve testosterone-to-estrogen balance. Seek prompt medical evaluation for any hard, off-center, unilateral, or rapidly growing lump, skin dimpling, nipple retraction/discharge, or a persistent firm disc behind the nipple.',
   ),
   ExecutionRule(
     'Specific Warm-Up Ramp',

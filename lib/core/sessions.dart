@@ -2585,7 +2585,19 @@ const _ppl6Sessions = <WorkoutSession>[
 ];
 
 WorkoutExercise _cardioFinisherFor(WorkoutSession s) {
-  if (s.week == 5) {
+  if (s.split == SplitKind.upperLower4 && s.week != 5 && s.dayCode.startsWith('upper')) {
+    return const WorkoutExercise(
+      name: 'Zone 2 Incline Walk',
+      sets: 1,
+      reps: '35 min',
+      rir: 'Moderate · conversational pace',
+      restSeconds: 0,
+      restLabel: 'Cardio',
+      cue: 'Adjust incline so you can talk but not sing. Split the walk into shorter bouts if needed.',
+      cardioPlanId: 'zone2_walk',
+    );
+  }
+  if (s.week == 5 || s.split == SplitKind.upperLower4) {
     return const WorkoutExercise(
       name: 'Interval Walking Cardio',
       sets: 1,
@@ -2593,11 +2605,11 @@ WorkoutExercise _cardioFinisherFor(WorkoutSession s) {
       rir: 'Low-impact recovery walk',
       restSeconds: 0,
       restLabel: 'Cardio',
-      cue: 'Easy deload conditioning: 5 × 90s easy / 90s brisk walk.',
+      cue: 'Alternate 90s easy and 90s brisk. Keep both easy during deload or if your legs feel heavy.',
       cardioPlanId: 'treadmill',
     );
   }
-  if (!s.profile.isFemale && (s.dayCode == 'lower-a' || s.dayCode == 'day-2')) {
+  if (!s.profile.isFemale && s.dayCode == 'day-2') {
     return const WorkoutExercise(
       name: 'Incline Run HIIT',
       sets: 1,

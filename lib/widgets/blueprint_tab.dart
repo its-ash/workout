@@ -3,6 +3,7 @@ import 'package:theme/theme.dart';
 
 import '../app_state.dart';
 import '../core/blueprint.dart';
+import '../core/sessions.dart';
 import '../state/interval_timer.dart';
 import '../theme/bento_palette.dart';
 import 'bento_widgets.dart';
@@ -85,6 +86,33 @@ class _BlueprintTabState extends State<BlueprintTab> {
           ],
         ),
 
+        if (activeTab == 0 && split == SplitKind.upperLower4)
+          BentoCard(
+            color: b.card,
+            padding: const EdgeInsets.all(16),
+            child: UiColumn(
+              gap: 8,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  store.week == 5 ? 'Recovery week' : '4 lifts · 150 min moderate cardio',
+                  style: t.titleMedium?.copyWith(color: b.ink, fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  store.week == 5
+                      ? 'Use lighter loads and easy walks. Resume progression when recovered.'
+                      : 'Keep 1–3 reps in reserve. Once all sets reach the top of the rep range with good form, add the smallest weight increment.',
+                  style: t.bodyMedium?.copyWith(color: b.ink),
+                ),
+                Text(
+                  store.week == 5
+                      ? 'Shorten the walks as needed. Lift times exclude finishers.'
+                      : 'Four walks with 29 brisk minutes each give 116 min. Add two 17 min brisk walks as you build up. Count any moderate finishers toward the goal. Lift times exclude finishers.',
+                  style: t.bodySmall?.copyWith(color: b.inkMuted),
+                ),
+              ],
+            ),
+          ),
         if (activeTab == 0)
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

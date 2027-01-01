@@ -125,6 +125,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (picked != null) _s.store.selectSplit(picked);
   }
 
+  Future<void> _start() async {
+    final store = _s.store;
+    if (store.isActive) return;
+    store.start();
+    final start = store.startedAt;
+    final status = await workoutSyncStatus();
+    if (!mounted || store.startedAt != start || status == null || status == 'Disconnected') return;
+    UiToast.show(
+      context,
+      status.startsWith('Connected')
+          ? 'Saves on finish. Fitbit Air live tracking: Google Health → Fitness → Quick start.'
+          : '$status · Recording locally',
+    );
+  }
+
   Future<void> _stop() async {
     final store = _s.store;
     final choice = await UiDialog.show<String>(
@@ -290,7 +305,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             onOpenSplitPicker: _openSplitPicker,
                           )
                         else
-                          _VoltHomeBody(state: _s, session: session, onStart: store.start, onOpenDemo: _openDemo),
+                          _VoltHomeBody(state: _s, session: session, onStart: _start, onOpenDemo: _openDemo),
                       ],
                     ),
                   ),
@@ -389,6 +404,7 @@ class _VoltHomeBody extends StatelessWidget {
     final b = BentoPalette.of(context);
     final t = context.text;
     final weekDays = store.currentWeekSessions;
+    final completed = weekDays.where((day) => store.isSessionCompleted(day.id)).length;
 
     return UiColumn(
       gap: UiSpace.lg,
@@ -408,16 +424,65 @@ class _VoltHomeBody extends StatelessWidget {
             ],
           ),
 
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'This week',
+                style: t.titleMedium?.copyWith(color: b.ink, fontWeight: FontWeight.w800),
+              ),
+            ),
+            Text('$completed of ${weekDays.length} workouts', style: t.labelLarge?.copyWith(color: b.inkMuted)),
+          ],
+        ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final minWidth = 32 + MediaQuery.textScalerOf(context).scale(32);
+            final columns = constraints.maxWidth >= weekDays.length * minWidth
+                ? weekDays.length
+                : (weekDays.length / 2).ceil();
+            return Wrap(
+              runSpacing: 4,
+              children: [
+                for (final day in weekDays)
+                  SizedBox(
+                    width: constraints.maxWidth / columns,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(0, 48),
+                          backgroundColor: day.id == session.id ? b.volt.fill : b.card,
+                          foregroundColor: day.id == session.id ? b.volt.ink : b.ink,
+                        ),
+                        onPressed: () => store.selectSession(day.id),
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            if (store.isSessionCompleted(day.id)) const Icon(Icons.check_rounded, size: 16),
+                            Text(day.weekday.characters.take(3).join()),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
         // Iconic horizontal Volt + peeking dark Workout Plan carousel (Screen 2)
         SizedBox(
-          height: 232,
+          height: 232 + 90 * (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(0, 2),
           child: ListView.separated(
+            key: ValueKey(session.id),
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
             itemCount: weekDays.length,
             separatorBuilder: (_, _) => const SizedBox(width: 14),
             itemBuilder: (context, i) {
-              final day = weekDays[i];
+              final day = weekDays[(i + weekDays.indexWhere((d) => d.id == session.id)) % weekDays.length];
               final selected = day.id == session.id;
               return SizedBox(
                 width: 248,

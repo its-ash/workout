@@ -40,7 +40,7 @@ class ActiveWorkoutView extends StatelessWidget {
     const tabular = [FontFeature.tabularFigures()];
 
     final doneCount = store.current.clamp(0, exercises.length);
-    final progress = exercises.isEmpty ? 0.0 : doneCount / exercises.length;
+    final progress = session.totalSets == 0 ? 0.0 : (store.totalCompletedSets / session.totalSets).clamp(0.0, 1.0);
 
     return UiColumn(
       gap: UiSpace.md,
@@ -152,7 +152,7 @@ class ActiveWorkoutView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '$doneCount/${exercises.length}',
+                  doneCount == exercises.length ? 'End of queue' : 'Exercise ${doneCount + 1} of ${exercises.length}',
                   style: t.labelMedium?.copyWith(color: b.inkMuted, fontFeatures: tabular),
                 ),
               ],

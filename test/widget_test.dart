@@ -93,7 +93,7 @@ void main() {
     expect(find.text('Upper-Chest & Back Priority'), findsWidgets);
     expect(find.text('30° Incline Barbell Bench Press'), findsOneWidget);
     expect(find.text('Bent-Forward Cable Crossover'), findsOneWidget);
-    expect(find.text('12-3-30 Incline Walk'), findsOneWidget);
+    expect(find.text('Zone 2 Incline Walk'), findsOneWidget);
     expect(find.text('Your Progress'), findsNothing);
     expect(find.text('Session\nVolume'), findsNothing);
 
@@ -103,7 +103,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(state.store.session.id, 'ul-w1-lower-a');
     expect(find.text('High-Bar Barbell Back Squat'), findsOneWidget);
-    expect(find.text('Incline Run HIIT'), findsOneWidget);
+    expect(find.text('Interval Walking Cardio'), findsOneWidget);
 
     await tester.ensureVisible(find.text('W3 · Supersets'));
     await tester.tap(find.text('W3 · Supersets'));
@@ -222,7 +222,7 @@ void main() {
     expect(find.text('Training Variant'), findsOneWidget);
     expect(find.byType(UiAppearanceSection), findsOneWidget);
     expect(find.byType(UiUpdateSection), findsOneWidget);
-    expect(find.byType(UiDeveloperSection), findsOneWidget);
+    expect(find.byType(UiDeveloperSection), findsNothing);
 
     // Switch to Female variant -> Rose Pink accent + glute/posture routines.
     await tester.tap(find.text('Female'));

@@ -12,6 +12,8 @@ Future<String?> _call(String method, [Map<String, Object>? args]) async {
   }
 }
 
+Future<String?> workoutSyncStatus() => _call('status');
+
 Future<String?> saveExercise(String title, DateTime start, DateTime end, {String notes = '', String cardio = ''}) =>
     _call('save', {
       'title': title,
@@ -62,8 +64,8 @@ class _HealthSectionState extends State<HealthSection> {
           'Health Connect',
           icon: Icons.favorite_outline,
           subtitle:
-              '$status\nShare completed workouts, set counts and standalone cardio. Enable exercise access in Google Health → Connections → Partner apps.',
-          maxSubtitleLines: 7,
+              '$status\nAllow Google Health to read exercise in Health Connect. Finished workouts include start time and sets. For live tracking with Fitbit Air, open Google Health → Fitness → Quick start. Recording both may create duplicates.',
+          maxSubtitleLines: 10,
           onTap: () => run('status'),
         ),
         UiListTile(
