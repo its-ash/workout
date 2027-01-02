@@ -2585,30 +2585,6 @@ const _ppl6Sessions = <WorkoutSession>[
 ];
 
 WorkoutExercise _cardioFinisherFor(WorkoutSession s) {
-  if (s.split == SplitKind.upperLower4 && s.week != 5 && s.dayCode.startsWith('upper')) {
-    return const WorkoutExercise(
-      name: 'Zone 2 Incline Walk',
-      sets: 1,
-      reps: '35 min',
-      rir: 'Moderate · conversational pace',
-      restSeconds: 0,
-      restLabel: 'Cardio',
-      cue: 'Adjust incline so you can talk but not sing. Split the walk into shorter bouts if needed.',
-      cardioPlanId: 'zone2_walk',
-    );
-  }
-  if (s.week == 5 || s.split == SplitKind.upperLower4) {
-    return const WorkoutExercise(
-      name: 'Interval Walking Cardio',
-      sets: 1,
-      reps: '20 min',
-      rir: 'Low-impact recovery walk',
-      restSeconds: 0,
-      restLabel: 'Cardio',
-      cue: 'Alternate 90s easy and 90s brisk. Keep both easy during deload or if your legs feel heavy.',
-      cardioPlanId: 'treadmill',
-    );
-  }
   if (!s.profile.isFemale && s.dayCode == 'day-2') {
     return const WorkoutExercise(
       name: 'Incline Run HIIT',
@@ -2617,46 +2593,12 @@ WorkoutExercise _cardioFinisherFor(WorkoutSession s) {
       rir: '8 × 45s incline run / 60s walk',
       restSeconds: 0,
       restLabel: 'Cardio',
-      cue: 'Weight-bearing running intervals produce strong fat-mass reductions (SMD 0.82–0.85).',
+      cue: 'Use a controlled pace. Choose walking instead if you are new to intervals.',
       cardioPlanId: 'incline_run_hiit',
     );
   }
-  if (!s.profile.isFemale && s.dayCode == 'day-4') {
+  if ((s.profile.isFemale && s.dayCode == 'day-4') || s.focus == FocusArea.pull) {
     return const WorkoutExercise(
-      name: 'Zone 2 Incline Walk',
-      sets: 1,
-      reps: '35 min',
-      rir: '55–70% max HR · steady state',
-      restSeconds: 0,
-      restLabel: 'Cardio',
-      cue: 'Steady-state aerobic conditioning (55–70% max HR) to sustain fat loss without joint fatigue.',
-      cardioPlanId: 'zone2_walk',
-    );
-  }
-  if (s.profile.isFemale && s.dayCode == 'day-4') {
-    return const WorkoutExercise(
-      name: 'Low-Impact HIIT Intervals',
-      sets: 1,
-      reps: '15 min',
-      rir: '8 × 30s hard / 60s easy',
-      restSeconds: 0,
-      restLabel: 'Cardio',
-      cue: 'Bike or rower intervals boost VO2max and calorie expenditure without joint pounding.',
-      cardioPlanId: 'hiit_erg',
-    );
-  }
-  return switch (s.focus) {
-    FocusArea.lower || FocusArea.legs => const WorkoutExercise(
-      name: 'Zone 2 Incline Walk',
-      sets: 1,
-      reps: '35 min',
-      rir: '8% grade · 3.0 mph',
-      restSeconds: 0,
-      restLabel: 'Cardio',
-      cue: 'Gentle upright incline walk after lower body to flush legs without impact.',
-      cardioPlanId: 'zone2_walk',
-    ),
-    FocusArea.pull => const WorkoutExercise(
       name: 'Low-Impact HIIT Intervals',
       sets: 1,
       reps: '15 min',
@@ -2665,18 +2607,19 @@ WorkoutExercise _cardioFinisherFor(WorkoutSession s) {
       restLabel: 'Cardio',
       cue: 'Stationary bike or rower intervals for VO2max and calorie output.',
       cardioPlanId: 'hiit_erg',
-    ),
-    _ => const WorkoutExercise(
-      name: '12-3-30 Incline Walk',
-      sets: 1,
-      reps: '30 min',
-      rir: '12% grade · 3.0 mph',
-      restSeconds: 0,
-      restLabel: 'Cardio',
-      cue: 'Walk upright without holding handrails (~308 kcal, ~41% fat oxidation).',
-      cardioPlanId: 'incline_12330',
-    ),
-  };
+    );
+  }
+  return const WorkoutExercise(
+    name: 'Brisk Treadmill Walk',
+    sets: 1,
+    reps: '14 min',
+    rir: '2 min easy · 10 min brisk · 2 min easy',
+    restSeconds: 0,
+    restLabel: 'Cardio',
+    cue:
+        'Walk at a pace where you can talk but not sing. Lower the incline or slow down after leg training or during deload.',
+    cardioPlanId: 'brisk_10',
+  );
 }
 
 WorkoutSession _withCardio(WorkoutSession s) => withExercises(s, [...s.exercises, _cardioFinisherFor(s)]);

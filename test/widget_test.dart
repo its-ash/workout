@@ -93,7 +93,7 @@ void main() {
     expect(find.text('Upper-Chest & Back Priority'), findsWidgets);
     expect(find.text('30° Incline Barbell Bench Press'), findsOneWidget);
     expect(find.text('Bent-Forward Cable Crossover'), findsOneWidget);
-    expect(find.text('Zone 2 Incline Walk'), findsOneWidget);
+    expect(find.text('Brisk Treadmill Walk'), findsOneWidget);
     expect(find.text('Your Progress'), findsNothing);
     expect(find.text('Session\nVolume'), findsNothing);
 
@@ -103,7 +103,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(state.store.session.id, 'ul-w1-lower-a');
     expect(find.text('High-Bar Barbell Back Squat'), findsOneWidget);
-    expect(find.text('Interval Walking Cardio'), findsOneWidget);
+    expect(find.text('Brisk Treadmill Walk'), findsOneWidget);
 
     await tester.ensureVisible(find.text('W3 · Supersets'));
     await tester.tap(find.text('W3 · Supersets'));
@@ -176,7 +176,7 @@ void main() {
     expect(platform.calls.last, 'share');
   });
 
-  testWidgets('cardio tab opens 12-3-30 timer and closing keeps it running with banner', (tester) async {
+  testWidgets('cardio tab opens brisk walk timer and closing keeps it running with banner', (tester) async {
     final (state, platform) = await pumpApp(tester);
     await tester.tap(find.descendant(of: find.byType(VoltBottomNav), matching: find.text('Cardio')));
     await tester.pump(const Duration(milliseconds: 400));
@@ -189,7 +189,7 @@ void main() {
 
     await tester.tap(find.descendant(of: find.byType(IntervalTimerDialog), matching: find.text('Start')));
     await tester.pump(const Duration(milliseconds: 300));
-    final walkTimer = state.timerFor(inclineWalk12330Plan.id);
+    final walkTimer = state.timerFor(briskWalkPlan.id);
     expect(walkTimer.running, isTrue);
     expect(platform.calls.any((c) => c.startsWith('notify:2:')), isTrue);
 

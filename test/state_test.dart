@@ -187,7 +187,7 @@ void main() {
         onBeep: () => beeps++,
       );
       t.start();
-      for (var i = 0; i < 125; i++) {
+      for (var i = 0; i < 305; i++) {
         now = now.add(const Duration(seconds: 1));
         t.sync();
       }

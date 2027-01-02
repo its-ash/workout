@@ -137,7 +137,7 @@ class _Body extends StatelessWidget {
               Text(
                 [
                   '${shortClock(timer.leftInSegment)} left in segment',
-                  if (plan.mets.isNotEmpty) '${timer.calories} kcal',
+                  if (plan.mets.isNotEmpty) '~${timer.calories} kcal at 70 kg',
                 ].join(' · '),
                 textAlign: TextAlign.center,
                 style: t.titleMedium?.copyWith(color: b.volt.muted, fontWeight: FontWeight.w700, fontFeatures: tabular),
@@ -154,6 +154,17 @@ class _Body extends StatelessWidget {
             ],
           ),
         ),
+        if (plan.id != 'hiit_erg')
+          Text(switch (plan.id) {
+            'brisk_10' =>
+              'Walk only. Start at 5 km/h and 1% for the brisk block if comfortable. At halfway, slow down if you cannot talk or increase pace slightly if you can sing. Extend the easy walking before or after the timer as needed.',
+            'zone2_walk' =>
+              'Starting settings only. Walk easily for 5 min, then aim for a pace where you can talk but not sing. Adjust speed or grade at the halfway check. Finish with 5 easy minutes.',
+            'treadmill' =>
+              'Keep brisk minutes conversational. If your breathing has not settled by the next interval, continue walking easily.',
+            _ =>
+              'Advanced preset. Warm up at an easy pace for 5–10 minutes before harder work and cool down for 5–10 minutes in total. Extend the easy phases as needed. Reduce speed or grade to stay in control.',
+          }, style: t.bodyMedium?.copyWith(color: b.ink)),
         AnimatedSwitcher(
           duration: context.motion(UiMotion.normal),
           child: countdown != null && next != null

@@ -107,7 +107,7 @@ class _BlueprintTabState extends State<BlueprintTab> {
                 Text(
                   store.week == 5
                       ? 'Shorten the walks as needed. Lift times exclude finishers.'
-                      : 'Four walks with 29 brisk minutes each give 116 min. Add two 17 min brisk walks as you build up. Count any moderate finishers toward the goal. Lift times exclude finishers.',
+                      : 'Four finishers and two separate walks give 60 moderate minutes if all brisk blocks reach that effort. Build toward 150 with extra walks during the week. Lift times exclude walks.',
                   style: t.bodySmall?.copyWith(color: b.inkMuted),
                 ),
               ],

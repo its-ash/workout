@@ -85,12 +85,11 @@ class IntervalPlan {
   static String _mmss(int s) => '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
 }
 
-/// Wed Cardio 1: 12-3-30 Low-Impact Incline Walk (~308 kcal, ~41% fat oxidation).
 const inclineWalk12330Plan = IntervalPlan(
   id: 'incline_12330',
   title: '12-3-30 Incline Walk',
-  subtitle: 'Upright posture without holding handrails · ~41% fat oxidation',
-  badge: 'MICT',
+  subtitle: 'Advanced · 26 min climbing plus warm-up and cool-down',
+  badge: 'Steep incline',
   mets: {'2.5 mph': 3.3, '3.0 mph': 8.6},
   segments: [
     IntervalSegment('Warm-Up Walk', '2.5 mph', '4%', 120),
@@ -132,49 +131,57 @@ const hiitCardioPlan = IntervalPlan(
   ],
 );
 
-/// Moderate Zone 2 incline walk for active recovery or Saturday alternative.
-const zone2WalkPlan = IntervalPlan(
-  id: 'zone2_walk',
-  title: 'Zone 2 Incline Walk',
-  subtitle: 'Conversational aerobic pace · supports active leg recovery',
-  badge: 'Zone 2 · MICT',
-  mets: {'2.5 mph': 3.3, '2.8 mph': 4.5, '3.0 mph': 6.4},
+const briskWalkPlan = IntervalPlan(
+  id: 'brisk_10',
+  title: 'Brisk Treadmill Walk',
+  subtitle: '2 min easy · 10 min brisk · 2 min easy',
+  badge: 'Walk only',
   segments: [
-    IntervalSegment('Warm-Up Walk', '2.8 mph', '4%', 180),
-    IntervalSegment('Zone 2 Steady · Half 1', '3.0 mph', '8%', 900),
-    IntervalSegment('Zone 2 Steady · Half 2', '3.0 mph', '8%', 840),
-    IntervalSegment('Cool-Down Walk', '2.5 mph', '2%', 180),
+    IntervalSegment('Ease in', '3.5 km/h', '0%', 120),
+    IntervalSegment('Brisk walk', '5.0 km/h', '1%', 300),
+    IntervalSegment('Check your pace', '5.0 km/h', '1%', 300),
+    IntervalSegment('Ease out', '3.5 km/h', '0%', 120),
   ],
 );
 
-/// 20 min interval walking: 5 x (90 s low, 90 s high).
+const zone2WalkPlan = IntervalPlan(
+  id: 'zone2_walk',
+  title: 'Moderate Incline Walk',
+  subtitle: '5 min easy · 25 min brisk · 5 min easy',
+  badge: 'Moderate',
+  segments: [
+    IntervalSegment('Warm-up', '3.5 km/h', '0%', 300),
+    IntervalSegment('Brisk walk', '4.8 km/h', '1%', 750),
+    IntervalSegment('Check your pace', '4.8 km/h', '1%', 750),
+    IntervalSegment('Cool-down', '3.5 km/h', '0%', 300),
+  ],
+);
+
 const intervalWalkPlan = IntervalPlan(
   id: 'treadmill',
   title: 'Interval Walking',
-  subtitle: '5 rounds × 90s easy / 90s brisk walking',
+  subtitle: '5 rounds × 1 min brisk / 1 min easy',
   badge: '20 min · Walk',
-  mets: {'4.5 km/h': 3.0, '6.5 km/h': 4.3},
   segments: [
-    IntervalSegment('Warm-Up Walk', '4.5 km/h', '1%', 120),
-    IntervalSegment('Low 1', '4.5 km/h', '1%', 90),
-    IntervalSegment('High 1', '6.5 km/h', '1%', 90),
-    IntervalSegment('Low 2', '4.5 km/h', '1%', 90),
-    IntervalSegment('High 2', '6.5 km/h', '1%', 90),
-    IntervalSegment('Low 3', '4.5 km/h', '1%', 90),
-    IntervalSegment('High 3', '6.5 km/h', '1%', 90),
-    IntervalSegment('Low 4', '4.5 km/h', '1%', 90),
-    IntervalSegment('High 4', '6.5 km/h', '1%', 90),
-    IntervalSegment('Low 5', '4.5 km/h', '1%', 90),
-    IntervalSegment('High 5', '6.5 km/h', '1%', 90),
-    IntervalSegment('Cool-Down Walk', '4.5 km/h', '1%', 180),
+    IntervalSegment('Warm-up', '3.5 km/h', '0%', 300),
+    IntervalSegment('Brisk 1', '5.0 km/h', '1%', 60),
+    IntervalSegment('Easy 1', '3.5 km/h', '0%', 60),
+    IntervalSegment('Brisk 2', '5.0 km/h', '1%', 60),
+    IntervalSegment('Easy 2', '3.5 km/h', '0%', 60),
+    IntervalSegment('Brisk 3', '5.0 km/h', '1%', 60),
+    IntervalSegment('Easy 3', '3.5 km/h', '0%', 60),
+    IntervalSegment('Brisk 4', '5.0 km/h', '1%', 60),
+    IntervalSegment('Easy 4', '3.5 km/h', '0%', 60),
+    IntervalSegment('Brisk 5', '5.0 km/h', '1%', 60),
+    IntervalSegment('Easy 5', '3.5 km/h', '0%', 60),
+    IntervalSegment('Cool-down', '3.5 km/h', '0%', 300),
   ],
 );
 
-/// 20 min weight-bearing incline run HIIT (large fat-mass reduction SMD 0.82–0.85).
 const inclineRunHiitPlan = IntervalPlan(
   id: 'incline_run_hiit',
   title: 'Incline Run HIIT',
-  subtitle: '8 rounds × 45s incline run / 60s brisk walk · high fat-loss output',
+  subtitle: 'Advanced · 8 rounds × 45s running / 60s walking',
   badge: '20 min · Run HIIT',
   mets: {'3.0 mph': 3.3, '3.2 mph': 3.8, '3.5 mph': 4.3, '6.5 mph': 12.2},
   segments: [
@@ -218,6 +225,7 @@ const runWalkPlan = IntervalPlan(
 );
 
 const allCardioPlans = <IntervalPlan>[
+  briskWalkPlan,
   inclineWalk12330Plan,
   inclineRunHiitPlan,
   hiitCardioPlan,

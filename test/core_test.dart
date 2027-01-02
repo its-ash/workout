@@ -143,7 +143,8 @@ void main() {
 
     test('estimates session length and formats clocks', () {
       expect(estimateLiftingMinutes(sessionById('ul-w1-upper-a')), inInclusiveRange(50, 80));
-      expect(estimateMinutes(sessionById('ul-w1-upper-a')), inInclusiveRange(75, 115));
+      final session = sessionById('ul-w1-upper-a');
+      expect(estimateMinutes(session), estimateLiftingMinutes(session) + 14);
       expect(clockLabel(65), '01:05');
       expect(clockLabel(3725), '1:02:05');
       expect(shortClock(125), '2:05');
@@ -155,22 +156,24 @@ void main() {
       expect(inclineWalk12330Plan.totalSeconds, 1800);
       expect(inclineRunHiitPlan.totalSeconds, 1200);
       expect(hiitCardioPlan.totalSeconds, 900);
+      expect(briskWalkPlan.totalSeconds, 840);
+      expect(briskWalkPlan.rangeLabel(2), '7:00-12:00');
       expect(zone2WalkPlan.totalSeconds, 2100);
       expect(intervalWalkPlan.totalSeconds, 1200);
       expect(runWalkPlan.totalSeconds, 600);
-      expect(intervalWalkPlan.rangeLabel(0), '0:00-2:00');
-      expect(intervalWalkPlan.rangeLabel(11), '17:00-20:00');
+      expect(intervalWalkPlan.rangeLabel(0), '0:00-5:00');
+      expect(intervalWalkPlan.rangeLabel(11), '15:00-20:00');
     });
 
     test('segment position and calories', () {
       const p = intervalWalkPlan;
       expect(p.indexAt(0), 0);
-      expect(p.indexAt(119), 0);
-      expect(p.indexAt(120), 1);
+      expect(p.indexAt(299), 0);
+      expect(p.indexAt(300), 1);
       expect(p.indexAt(5000), p.segments.length - 1);
-      expect(p.leftInSegment(115), 5);
-      expect(p.segmentProgress(60), closeTo(0.5, 1e-9));
-      expect(intervalWalkPlan.calories(120), 7);
+      expect(p.leftInSegment(295), 5);
+      expect(p.segmentProgress(150), closeTo(0.5, 1e-9));
+      expect(zone2WalkPlan.rangeLabel(3), '30:00-35:00');
       expect(inclineWalk12330Plan.calories(1800), inInclusiveRange(260, 340));
     });
   });

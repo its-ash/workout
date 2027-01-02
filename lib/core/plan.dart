@@ -3,6 +3,7 @@ import 'sessions.dart';
 
 /// Seconds of work per set, used for the session length estimate.
 const workSecondsPerSet = 40;
+const _prepSeconds = 300;
 
 /// Rough duration in seconds for one exercise (lifting or cardio finisher).
 int estimateExerciseSeconds(WorkoutExercise ex) {
@@ -17,13 +18,13 @@ int estimateExerciseSeconds(WorkoutExercise ex) {
 /// Rough duration in minutes for a session (lifting + cardio finisher).
 int estimateMinutes(WorkoutSession s) {
   final totalSeconds = s.exercises.fold<int>(0, (a, e) => a + estimateExerciseSeconds(e));
-  return (totalSeconds / 60).round();
+  return ((totalSeconds + _prepSeconds) / 60).round();
 }
 
 /// Rough lifting-only duration in minutes.
 int estimateLiftingMinutes(WorkoutSession s) {
   final liftingSeconds = s.exercises.where((e) => !e.isCardio).fold<int>(0, (a, e) => a + estimateExerciseSeconds(e));
-  return ((liftingSeconds + 300) / 60).round();
+  return ((liftingSeconds + _prepSeconds) / 60).round();
 }
 
 /// Compact summary string, e.g. `21 sets · 7 moves · ~58 min`.

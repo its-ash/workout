@@ -22,11 +22,11 @@ class CardioTab extends StatelessWidget {
     final b = BentoPalette.of(context);
     final t = context.text;
     final isFemale = state.store.profile.isFemale;
-    final walk12330 = state.timerFor(inclineWalk12330Plan.id);
+    final steadyWalk = state.timerFor(briskWalkPlan.id);
     final secondaryFeatured = state.timerFor(isFemale ? hiitCardioPlan.id : inclineRunHiitPlan.id);
     final morePlans = isFemale
-        ? [zone2WalkPlan, inclineRunHiitPlan, intervalWalkPlan, runWalkPlan]
-        : [zone2WalkPlan, hiitCardioPlan, intervalWalkPlan, runWalkPlan];
+        ? [zone2WalkPlan, inclineWalk12330Plan, inclineRunHiitPlan, intervalWalkPlan, runWalkPlan]
+        : [zone2WalkPlan, inclineWalk12330Plan, hiitCardioPlan, intervalWalkPlan, runWalkPlan];
 
     String statusOf(IntervalTimer timer, String fallback) => timer.running
         ? shortClock(timer.remaining)
@@ -38,7 +38,15 @@ class CardioTab extends StatelessWidget {
       gap: UiSpace.lg,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Horizontal featured conditioning cards matching Home carousel
+        Text(
+          'Treadmill setup',
+          style: t.titleMedium?.copyWith(color: b.ink, fontWeight: FontWeight.w800),
+        ),
+        Text(
+          'Start flat at an easy pace. For moderate effort, aim for 5–6 out of 10. You should be able to talk but not sing. If speaking is difficult, lower the incline or slow down.',
+          style: t.bodyMedium?.copyWith(color: b.ink),
+        ),
+
         SizedBox(
           height: 212,
           child: ListView(
@@ -48,12 +56,12 @@ class CardioTab extends StatelessWidget {
               SizedBox(
                 width: 248,
                 child: _FeaturedCardioCard(
-                  title: '12-3-30 Incline Walk',
-                  subtitle: '12% grade · 3.0 mph · ~308 kcal',
-                  meta: statusOf(walk12330, '30 min · MICT'),
+                  title: briskWalkPlan.title,
+                  subtitle: '10 min brisk · 5 km/h · 1%',
+                  meta: statusOf(steadyWalk, '14 min · Walk only'),
                   icon: Icons.directions_walk_rounded,
                   volt: true,
-                  onTap: () => onOpenTimer(walk12330),
+                  onTap: () => onOpenTimer(steadyWalk),
                 ),
               ),
               const SizedBox(width: 14),
